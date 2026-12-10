@@ -4,13 +4,18 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>乗換案内 - REWIS</title>
+    <meta name="description" content="出発駅と到着駅から最適な経路を検索できます。所要時間優先やバランス、乗換回数優先など、複数の検索モードが利用可能。">
+    <link rel="canonical" href="https://k-triar.github.io/rewis/transfer/">
     <meta property="og:title" content="乗換案内 - REWIS">
     <meta property="og:description" content="出発駅と到着駅から最適な経路を検索できます。所要時間優先やバランス、乗換回数優先など、複数の検索モードが利用可能。">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://k-triar.github.io/rewis/transfer/">
     <meta property="og:site_name" content="REWIS">
+    <meta property="og:image" content="https://k-triar.github.io/rewis/assets/img/kt_luli_logo_512.png">
     <meta name="twitter:card" content="summary">
+    <meta name="theme-color" content="#003366">
     <link rel="icon" href="../favicon.ico" type="image/x-icon">
+    <link rel="manifest" href="../manifest.json">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@100..900&display=swap" rel="stylesheet">
@@ -23,7 +28,7 @@
     <header class="page-header">
         <div class="page-header__content">
             <div class="page-header__brand">
-                <img src="../assets/icons/rewis_logo_w.svg" alt="REWIS" class="page-header__logo">
+                <a class="page-header__home" href="../"><img src="../assets/icons/rewis_logo_w.svg" alt="REWIS ホーム" class="page-header__logo"></a>
                 <h1 class="page-header__title">| 乗換案内</h1>
             </div>
 
@@ -221,6 +226,12 @@
                             <span>お知らせ</span>
                         </a>
                     </li>
+                    <li class="side-nav-item small">
+                        <a class="side-nav-link" href="https://k-triar.github.io/">
+                            <span class="icon icon-corporate" aria-hidden="true"></span>
+                            <span>Kトライア瑠璃公式サイト</span>
+                        </a>
+                    </li>
                 </ul>
             </nav>
         </aside>
@@ -255,6 +266,8 @@
             <a class="sheet-item" href="../about/">REWISについて</a>
             <a class="sheet-item" href="../editor.html">事業者向けページ</a>
             <a class="sheet-item" href="../information/">お知らせ</a>
+            <a class="sheet-item" href="https://k-triar.github.io/">Kトライア瑠璃公式サイト</a>
+            <button type="button" class="sheet-item sheet-item--install" id="sheet-install" hidden>ホーム画面に追加</button>
             <button class="sheet-close" id="sheet-close">閉じる</button>
         </div>
     </div>
@@ -262,7 +275,7 @@
     <footer class="page-footer">
         <div class="page-footer__content">
             <p>© 2025- REWIS by K-Triar Luli Transport</p>
-            <img src="../assets/icons/kt_luli_logo.svg" alt="K-Triar Luli Transport" class="page-footer__logo">
+            <a class="page-footer__home" href="https://k-triar.github.io/"><img src="../assets/icons/kt_luli_logo.svg" alt="Kトライア瑠璃公式サイト" class="page-footer__logo"></a>
         </div>
     </footer>
 

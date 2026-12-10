@@ -3,12 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ホーム - REWIS</title>
-    <meta property="og:title" content="ホーム - REWIS">
-    <meta property="og:description" content="情報で、世界がつながる。Kトライア瑠璃の鉄道情報システム REWIS">
+    <title>REWIS - Kトライア全世界鉄道情報システム｜乗換案内・運行情報</title>
+    <meta name="description" content="情報で、世界がつながる。Kトライア全世界鉄道情報システム REWIS は、Minecraft サーバー内の鉄道網の乗換案内と、各社・各路線の運行状況をお届けします。">
+    <link rel="canonical" href="https://k-triar.github.io/rewis/">
+    <meta property="og:title" content="REWIS - Kトライア全世界鉄道情報システム｜乗換案内・運行情報">
+    <meta property="og:description" content="情報で、世界がつながる。Kトライア全世界鉄道情報システム REWIS は、Minecraft サーバー内の鉄道網の乗換案内と、各社・各路線の運行状況をお届けします。">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://k-triar.github.io/rewis/">
     <meta property="og:site_name" content="REWIS">
+    <meta property="og:image" content="https://k-triar.github.io/rewis/assets/img/kt_luli_logo_512.png">
     <meta name="twitter:card" content="summary">
     <meta name="theme-color" content="#003366">
     <meta name="apple-mobile-web-app-capable" content="yes">
@@ -29,7 +32,7 @@
     <header class="page-header">
         <div class="page-header__content">
             <div class="page-header__brand">
-                <img src="assets/icons/rewis_logo_w.svg" alt="REWIS" class="page-header__logo">
+                <a class="page-header__home" href="./"><img src="assets/icons/rewis_logo_w.svg" alt="REWIS ホーム" class="page-header__logo"></a>
                 <h1 class="page-header__title">| ホーム</h1>
             </div>
         </div>
@@ -49,6 +52,16 @@
                     <p class="home-hero-title">情報で、世界がつながる。</p>
                     <p class="home-hero-lead">Kトライア瑠璃の鉄道情報システム</p>
                 </div>
+            </section>
+
+            <section class="install-card surface" id="install-card" aria-labelledby="install-card-title" hidden>
+                <img src="assets/img/kt_luli_logo_192.png" alt="" class="install-card__icon">
+                <div class="install-card__body">
+                    <p class="install-card__title" id="install-card-title">REWISをアプリで使う</p>
+                    <p class="install-card__text">ホーム画面からすぐに開けます</p>
+                </div>
+                <button type="button" class="btn btn-outline-pill install-card__action" data-install-action>追加</button>
+                <button type="button" class="btn btn-icon-circle btn-icon-circle--ghost install-card__close" data-install-close aria-label="閉じる" title="閉じる">×</button>
             </section>
 
             <section class="home-section surface" aria-labelledby="quick-search-title">
@@ -156,6 +169,12 @@
                             <span>お知らせ</span>
                         </a>
                     </li>
+                    <li class="side-nav-item small">
+                        <a class="side-nav-link" href="https://k-triar.github.io/">
+                            <span class="icon icon-corporate" aria-hidden="true"></span>
+                            <span>Kトライア瑠璃公式サイト</span>
+                        </a>
+                    </li>
                 </ul>
             </nav>
         </aside>
@@ -188,6 +207,8 @@
             <a class="sheet-item" href="about/">REWISについて</a>
             <a class="sheet-item" href="editor.html">事業者向けページ</a>
             <a class="sheet-item" href="information/">お知らせ</a>
+            <a class="sheet-item" href="https://k-triar.github.io/">Kトライア瑠璃公式サイト</a>
+            <button type="button" class="sheet-item sheet-item--install" id="sheet-install" hidden>ホーム画面に追加</button>
             <button class="sheet-close" id="sheet-close">閉じる</button>
         </div>
     </div>
@@ -195,7 +216,7 @@
     <footer class="page-footer">
         <div class="page-footer__content">
             <p>© 2025- REWIS by K-Triar Luli Transport</p>
-            <img src="assets/icons/kt_luli_logo.svg" alt="K-Triar Luli Transport" class="page-footer__logo">
+            <a class="page-footer__home" href="https://k-triar.github.io/"><img src="assets/icons/kt_luli_logo.svg" alt="Kトライア瑠璃公式サイト" class="page-footer__logo"></a>
         </div>
     </footer>
 

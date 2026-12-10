@@ -4,13 +4,18 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>REWISについて - REWIS</title>
+    <meta name="description" content="Kトライア全世界鉄道情報システム REWIS の概要をご紹介します。">
+    <link rel="canonical" href="https://k-triar.github.io/rewis/about/">
     <meta property="og:title" content="REWISについて - REWIS">
-    <meta property="og:description" content="REWISはについて詳しく知る">
+    <meta property="og:description" content="Kトライア全世界鉄道情報システム REWIS の概要をご紹介します。">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://k-triar.github.io/rewis/about/">
     <meta property="og:site_name" content="REWIS">
+    <meta property="og:image" content="https://k-triar.github.io/rewis/assets/img/kt_luli_logo_512.png">
     <meta name="twitter:card" content="summary">
+    <meta name="theme-color" content="#003366">
     <link rel="icon" href="../favicon.ico" type="image/x-icon">
+    <link rel="manifest" href="../manifest.json">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@100..900&display=swap" rel="stylesheet">
@@ -22,7 +27,7 @@
     <header class="page-header">
         <div class="page-header__content">
             <div class="page-header__brand">
-                <img src="../assets/icons/rewis_logo_w.svg" alt="REWIS" class="page-header__logo">
+                <a class="page-header__home" href="../"><img src="../assets/icons/rewis_logo_w.svg" alt="REWIS ホーム" class="page-header__logo"></a>
                 <h1 class="page-header__title">| REWISについて</h1>
             </div>
         </div>
@@ -56,7 +61,7 @@
                 <h3>データについて</h3>
                 <p>REWIS内のデータは、一部を除き各鉄道会社からの提供を受けたものです。</p>
                 <p>Kトライア瑠璃社内での情報検証・追加に努めていますが、正確性を保証するものではありません。</p>
-                <p>なお、各鉄道会社の関係者の皆様は、Kトライア瑠璃が発行する会社ごとのログインIDを使用し、事業者向けページから情報を更新できます。詳しくはKトライア瑠璃社員にお問い合わせください。</p>
+                <p>なお、各鉄道会社の関係者の皆様は、Kトライア瑠璃が発行する会社ごとのログインIDを使用し、事業者向けページから情報を更新できます。操作方法は操作マニュアル（<a href="../editor/guide/">表形式エディタ</a>・<a href="../editor-graph/guide/">図形式エディタ</a>）をご覧ください。詳しくはKトライア瑠璃社員にお問い合わせください。</p>
             </div>
         </main>
 
@@ -104,6 +109,12 @@
                             <span>お知らせ</span>
                         </a>
                     </li>
+                    <li class="side-nav-item small">
+                        <a class="side-nav-link" href="https://k-triar.github.io/">
+                            <span class="icon icon-corporate" aria-hidden="true"></span>
+                            <span>Kトライア瑠璃公式サイト</span>
+                        </a>
+                    </li>
                 </ul>
             </nav>
         </aside>
@@ -134,8 +145,10 @@
     <div class="bottom-sheet" id="bottom-sheet" role="dialog" aria-hidden="true">
         <div class="bottom-sheet-content">
             <a class="sheet-item is-current-page" href="../about/" aria-current="page">REWISについて</a>
-            <a class="sheet-item" href="../editor/">事業者向けページ</a>
+            <a class="sheet-item" href="../editor.html">事業者向けページ</a>
             <a class="sheet-item" href="../information/">お知らせ</a>
+            <a class="sheet-item" href="https://k-triar.github.io/">Kトライア瑠璃公式サイト</a>
+            <button type="button" class="sheet-item sheet-item--install" id="sheet-install" hidden>ホーム画面に追加</button>
             <button class="sheet-close" id="sheet-close">閉じる</button>
         </div>
     </div>
@@ -143,7 +156,7 @@
     <footer class="page-footer">
         <div class="page-footer__content">
             <p>© 2025- REWIS by K-Triar Luli Transport</p>
-            <img src="../assets/icons/kt_luli_logo.svg" alt="K-Triar Luli Transport" class="page-footer__logo">
+            <a class="page-footer__home" href="https://k-triar.github.io/"><img src="../assets/icons/kt_luli_logo.svg" alt="Kトライア瑠璃公式サイト" class="page-footer__logo"></a>
         </div>
     </footer>
 
@@ -226,6 +239,10 @@
                 link.addEventListener('click', (e) => e.preventDefault());
             });
         });
+    </script>
+    <script type="module">
+        import { setupInstallPrompt } from '../src/shared/install-prompt.js';
+        setupInstallPrompt();
     </script>
 </body>
 </html>

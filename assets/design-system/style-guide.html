@@ -4,6 +4,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>REWIS デザインシステム スタイルガイド</title>
+    <meta name="description" content="REWISのデザインシステム（色・文字・コンポーネント）の一覧です。">
+    <link rel="canonical" href="https://k-triar.github.io/rewis/assets/design-system/style-guide.html">
+    <meta property="og:title" content="デザインシステム スタイルガイド - REWIS">
+    <meta property="og:description" content="REWISのデザインシステム（色・文字・コンポーネント）の一覧です。">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://k-triar.github.io/rewis/assets/design-system/style-guide.html">
+    <meta property="og:site_name" content="REWIS">
+    <meta property="og:image" content="https://k-triar.github.io/rewis/assets/img/kt_luli_logo_512.png">
+    <meta name="twitter:card" content="summary">
+    <meta name="theme-color" content="#003366">
     <meta name="robots" content="noindex">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -130,7 +140,12 @@
             <div class="guide-swatch"><div class="guide-swatch-color" style="background:var(--color-status-warning-bg)"></div>status-warning-bg</div>
             <div class="guide-swatch"><div class="guide-swatch-color" style="background:var(--color-status-suspend-bg)"></div>status-suspend-bg</div>
         </div>
-        <p class="guide-note">status-* は route-start / secondary / danger のエイリアス。運行状況など3段階ステータス表示の枠線・文字色に使う。status-*-bg はそれぞれの淡色トーンで、枠線+背景色で状態を示すカード構成（ホームの運行状況カード等）に使う。</p>
+        <div class="guide-row">
+            <div class="guide-swatch"><div class="guide-swatch-color" style="background:var(--color-status-normal-text)"></div>status-normal-text</div>
+            <div class="guide-swatch"><div class="guide-swatch-color" style="background:var(--color-status-warning-text)"></div>status-warning-text</div>
+            <div class="guide-swatch"><div class="guide-swatch-color" style="background:var(--color-status-suspend-text)"></div>status-suspend-text</div>
+        </div>
+        <p class="guide-note">status-* は route-start / secondary / danger のエイリアス。運行状況など3段階ステータス表示の枠線・グローなど文字以外の目印に使う。status-*-bg はそれぞれの淡色トーンで、枠線+背景色で状態を示すカード構成（ホームの運行状況カード等）に使う。status-*-text は状態テキストや ○△× のグリフなど文字に使う色で、-bg 上・白地上どちらでも WCAG AA（4.5:1 以上）を満たす。</p>
     </section>
 
     <section class="guide-section">
@@ -271,6 +286,22 @@
     </section>
 
     <section class="guide-section">
+        <h2>Install prompt（ホーム画面に追加）</h2>
+        <p class="guide-note">モバイル端末のブラウザ閲覧時のみ <code>src/shared/install-prompt.js</code> が表示する。PWA起動中・PCでは出ない。カードはトップページ専用、全ページ共通の導線はメニュー内の <code>.sheet-item--install</code>。</p>
+        <div style="max-width: 420px; background: var(--color-bg-page); padding: var(--space-4); border-radius: var(--radius-xl);">
+            <section class="install-card surface">
+                <img src="../img/kt_luli_logo_192.png" alt="" class="install-card__icon">
+                <div class="install-card__body">
+                    <p class="install-card__title">REWISをアプリで使う</p>
+                    <p class="install-card__text">ホーム画面からすぐに開けます</p>
+                </div>
+                <button type="button" class="btn btn-outline-pill install-card__action">追加</button>
+                <button type="button" class="btn btn-icon-circle btn-icon-circle--ghost install-card__close" aria-label="閉じる">×</button>
+            </section>
+        </div>
+    </section>
+
+    <section class="guide-section">
         <h2>Filter toggle</h2>
         <div class="filter-panel">
             <div class="filter-icons-row">
@@ -376,6 +407,7 @@
                 <div class="bottom-sheet-content">
                     <a class="sheet-item" href="#">REWISについて</a>
                     <a class="sheet-item" href="#">事業者向けページ</a>
+                    <button type="button" class="sheet-item sheet-item--install">ホーム画面に追加</button>
                     <button class="sheet-close">閉じる</button>
                 </div>
             </div>

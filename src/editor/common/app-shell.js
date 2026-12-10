@@ -8,7 +8,10 @@ import { renderDataView } from './views/data-view.js';
 import { renderCompaniesView } from './views/companies.js';
 import { renderVehicleTypesView } from './views/vehicle-types.js';
 import { renderHistoryView } from './views/history.js';
+import { renderAccountView } from './views/account.js';
+import { renderInviteView, takeInviteTokenFromUrl } from './views/invite-view.js';
 import { renderStatusRow } from './components/status-row.js';
+import { manualLink } from './components/manual-link.js';
 import { openIssuesDrawer } from './components/issues-drawer.js';
 import { alertDialog, confirmDialog } from './components/dialog.js';
 import * as api from './api.js';
@@ -19,8 +22,12 @@ const COMMON_TABS = [
   { id: 'companies', label: '鉄道会社', render: renderCompaniesView, selfWraps: true },
   { id: 'vehicle-types', label: '車両種別', render: renderVehicleTypesView, selfWraps: true },
   { id: 'history', label: '履歴', render: renderHistoryView, selfWraps: true },
-  { id: 'data', label: 'データの読込と書出', render: renderDataView, selfWraps: true }
+  { id: 'data', label: 'データの読込と書出', render: renderDataView, selfWraps: true },
+  { id: 'account', label: 'アカウント', render: renderAccountView, selfWraps: true }
 ];
+
+// データを読み込む前でも開けるタブ
+const TABS_WITHOUT_DATA = new Set(['data', 'account']);
 
 // options:
 //   rootId        画面を描く要素の id
@@ -39,6 +46,8 @@ export function createEditorApp({ rootId, store, tabs, resolveIssue, switchView,
   let pendingFocus = null;
   let forceStartView = false;
   let saveBannerTimer = null;
+  // 招待リンク・再設定リンク（#invite=...）から開いたときは、まずパスワード設定の画面を出す
+  let inviteToken = takeInviteTokenFromUrl();
 
   const root = document.getElementById(rootId);
 
@@ -60,12 +69,21 @@ export function createEditorApp({ rootId, store, tabs, resolveIssue, switchView,
     clear(header);
     const session = api.getSavedSession();
 
+    // ロゴだけを REWIS ホームへのリンクにする。読み込んだデータはこのタブにしかないので新しいタブで開く。
+    // 「| 路線データ編集システム」は押してもトップへ飛ばない（名前と行き先が食い違って混乱するため）
     const left = h('div', { class: 'g-header__left' },
-      h('img', { class: 'g-header__logo', src: '../assets/icons/rewis_logo_w.svg', alt: '' }),
+      h('a', {
+        class: 'g-header__home',
+        href: '../',
+        target: '_blank',
+        rel: 'noopener',
+        title: 'REWIS ホームを新しいタブで開きます'
+      }, h('img', { class: 'g-header__logo', src: '../assets/icons/rewis_logo_w.svg', alt: 'REWIS ホーム' })),
       h('div', { class: 'g-header__title' }, '| 路線データ編集システム')
     );
 
     const right = h('div', { class: 'g-header__right' });
+    right.appendChild(manualLink({ className: 'g-btn g-btn--invisible g-header__manual' }));
     if (session) {
       right.appendChild(h('span', {}, `${session.userId} でログイン中`));
       right.appendChild(h('button', {
@@ -257,8 +275,20 @@ export function createEditorApp({ rootId, store, tabs, resolveIssue, switchView,
     }
     clear(main);
 
+    if (inviteToken) {
+      activeTabHandle = renderInviteView(main, {
+        inviteToken,
+        onDone() {
+          inviteToken = null;
+          refreshStatus();
+          renderMain();
+        }
+      });
+      return;
+    }
+
     const networkLoaded = !!store.state.docs.network;
-    if ((!networkLoaded || forceStartView) && activeTabId !== 'data') {
+    if ((!networkLoaded || forceStartView) && !TABS_WITHOUT_DATA.has(activeTabId)) {
       activeTabHandle = renderStartView(main, ctx);
       return;
     }
