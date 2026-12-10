@@ -4,7 +4,7 @@ compatibility_date = "2025-12-01"
 
 # GitHub Pages の公開URLに置き換えてください
 [vars]
-ALLOWED_ORIGIN = "https://k-triar.github.io"
+ALLOWED_ORIGIN = "https://k-triar.github.io,https://rewis.kt.56dri.ch"
 TOKEN_TTL_SECONDS = "1800"
 LATEST_REQUIRES_AUTH = "true"
 V1_SAVE_DISABLED = "true"
